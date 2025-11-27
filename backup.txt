@@ -1,0 +1,110 @@
+{
+    "title": "BLACK FRIDAY",
+    "wheelStyle": "default",
+    "fontStyle": "utm_avo",
+    "mainTitleColor": "#ff0000",
+    "segments": [
+        {
+            "label": "Chuột không dây",
+            "color": "#ff0000",
+            "textColor": "#ffff00",
+            "weight": 4
+        },
+        {
+            "label": "Thêm 1 lượt",
+            "color": "#ffff00",
+            "textColor": "#ff0000",
+            "weight": 9
+        },
+        {
+            "label": "Balo Acer",
+            "color": "#ff0000",
+            "textColor": "#ffff00",
+            "weight": 1
+        },
+        {
+            "label": "Voucher 200K",
+            "color": "#ffff00",
+            "textColor": "#ff0000",
+            "weight": 1
+        },
+        {
+            "label": "Chuột có dây",
+            "color": "#ff0000",
+            "textColor": "#ffff00",
+            "weight": 8
+        },
+        {
+            "label": "Máy chiếu J2",
+            "color": "#4a86e8",
+            "textColor": "#ffffff",
+            "weight": 0
+        },
+        {
+            "label": "Voucher 100K",
+            "color": "#ffff00",
+            "textColor": "#ff0000",
+            "weight": 2
+        },
+        {
+            "label": "Áo mưa",
+            "color": "#ff0000",
+            "textColor": "#ffff00",
+            "weight": 5
+        },
+        {
+            "label": "Voucher 50K",
+            "color": "#ffff00",
+            "textColor": "#ff0000",
+            "weight": 3
+        },
+        {
+            "label": "Áo thun",
+            "color": "#ff0000",
+            "textColor": "#ffff00",
+            "weight": 8
+        },
+        {
+            "label": "Máy chiếu J2",
+            "color": "#4a86e8",
+            "textColor": "#ffffff",
+            "weight": 0
+        },
+        {
+            "label": "Áo thun",
+            "color": "#ff0000",
+            "textColor": "#ffff00",
+            "weight": 8
+        },
+        {
+            "label": "Túi đa dụng HP",
+            "color": "#ffff00",
+            "textColor": "#ff0000",
+            "weight": 2
+        },
+        {
+            "label": "Chuột có dây",
+            "color": "#ff0000",
+            "textColor": "#ffff00",
+            "weight": 8
+        },
+        {
+            "label": "Áo thun",
+            "color": "#ffff00",
+            "textColor": "#ff0000",
+            "weight": 7
+        },
+        {
+            "label": "Thêm 1 lượt",
+            "color": "#ff0000",
+            "textColor": "#ffff00",
+            "weight": 9
+        },
+        {
+            "label": "Máy chiếu J2",
+            "color": "#4a86e8",
+            "textColor": "#ffffff",
+            "weight": 0
+        }
+    ]
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANG ADMIN - CÀI ĐẶT VÒNG QUAY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+
+    <div class="admin-container">
+        <h1>Bảng Quản Trị Vòng Quay</h1>
+        <p>Đây là trang bí mật. (Trang trí banner đã được "ấn định" trong file `index.html`)</p>
+
+        <div class="admin-section">
+            <h3>1. Cài Đặt Chung</h3>
+            <div class="admin-row simple">
+                <label for="mainTitleInput">Tiêu đề chính:</label>
+                <input type="text" id="mainTitleInput" placeholder="Vd: VÒNG QUAY MAI PHƯƠNG">
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h3>2. Cài Đặt Giao Diện</h3>
+            <div class="admin-row simple">
+                <label for="wheelStyleSelect">Kiểu Vòng Quay:</label>
+                <select id="wheelStyleSelect">
+                    <option value="default">Mặc định (Hiện tại)</option>
+                    <option value="style1">Kiểu 1 (Trong suốt)</option>
+                    <option value="style2">Kiểu 2 (Viền đèn)</option>
+                    <option value="style3">Kiểu 3 (Viền dày)</option>
+                    <option value="style4">Kiểu 4 (Đế đen)</option>
+                    <option value="style5">Kiểu 5 (Đế cam)</option>
+                </select>
+            </div>
+            <div class="admin-row simple">
+                <label for="fontStyleSelect">Font Chữ:</label>
+                <select id="fontStyleSelect">
+                    <option value="default">Mặc định (Arial)</option>
+                    <option value="utm_avo">UTM Avo</option>
+                    <option value="utm_avoltali">UTM Avoltali</option>
+                </select>
+            </div>
+            <div class="admin-row simple">
+                <label for="mainTitleColor">Màu Tiêu Đề:</label>
+                <input type="color" id="mainTitleColor" value="#c0392b">
+            </div>
+        </div>
+        
+        <div class="admin-section">
+            <h3>3. Cài Đặt Giải Thưởng & Tỉ Lệ</h3>
+            <p>Lưu ý: "Trọng số" y như "số vé". Trọng số 0 sẽ không bao giờ trúng.</p>
+            
+            <div class="prize-list-container">
+                <div class="admin-row header">
+                    <span>STT</span>
+                    <span>Tên Giải Thưởng</span>
+                    <span>Màu Nền</span>
+                    <span>Màu Chữ</span> 
+                    <span>Trọng Số</span>
+                    <span>Âm Thanh</span>
+                    <span>Popup (Chi tiết)</span>
+                    <span>Xóa</span>
+                </div>
+                <div id="segmentList">
+                </div>
+            </div>
+
+            <div class="admin-controls">
+                <button id="addPrizeBtn" class="admin-btn">Thêm Giải Thưởng Mới</button>
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h3>4. Lấy Mã Cấu Hình (Export)</h3>
+            <p>Bấm nút này, rồi copy toàn bộ nội dung trong ô bên dưới và lưu vào file **backup.txt**.</p>
+            <button id="exportConfigBtn" class="admin-btn" style="background-color: #9b59b6;">LẤY MÃ CẤU HÌNH</button>
+            <textarea id="configOutput" style="width: 100%; height: 100px; margin-top: 10px; font-size: 12px;"></textarea>
+        </div>
+
+        <div class="admin-section main-controls">
+            <div class="admin-section">
+                <h3>5. Dán/Nhập Mã Cấu Hình (Import)</h3>
+                <p>Dán toàn bộ mã JSON đã lưu (từ file backup.txt) vào ô bên dưới, sau đó bấm nút **NHẬP**.</p>
+                <textarea id="configInput" style="width: 100%; height: 100px; margin-top: 10px; font-size: 12px;"></textarea>
+                <button id="importConfigBtn" class="admin-btn" style="background-color: #34495e; margin-top: 10px;">NHẬP VÀ LƯU CẤU HÌNH</button>
+            </div>
+            <button id="saveConfigBtn" class="admin-btn save">LƯU TẤT CẢ THAY ĐỔI</button>
+            <button id="resetConfigBtn" class="admin-btn reset">Reset Về Mặc Định</button>
+        </div>
+
+        <div id="colorSwatchPicker" class="color-swatch-picker"> 
+            </div>
+
+    </div>
+
+    <script src="script_admin.js"></script>
+</body>
+</html>

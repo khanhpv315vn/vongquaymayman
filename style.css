@@ -1,0 +1,568 @@
+/* --- STYLE CHUNG --- */
+body {
+    font-family: Arial, sans-serif; /* Font mặc định */
+    background-color: #f0f0f0;
+    text-align: center;
+    padding: 0; 
+    margin: 0; 
+    overflow-x: hidden; 
+}
+/* === BỔ SUNG: FONT CHỮ CHỌN TỪ ADMIN === */
+body.font-utm_avo {
+    font-family: 'UTM_Avo', Arial, sans-serif; /* Áp dụng font Avo */
+}
+body.font-utm_avoltali {
+    font-family: 'UTM_Avoltali', Arial, sans-serif; /* Áp dụng font Avoltali */
+}
+/* === HẾT BỔ SUNG === */
+
+h1 {
+    color: #c0392b; /* Màu tiêu đề mặc định */
+}
+
+/* --- STYLE TRANG VÒNG QUAY --- */
+.wheel-page {
+    display: flex; 
+    flex-direction: row; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100vh; 
+    width: 100vw; 
+    box-sizing: border-box;
+    gap: 20px; 
+    position: relative; 
+}
+
+.side-banner {
+    width: 185px; 
+    height: 915px; 
+    object-fit: cover; 
+    flex-shrink: 0; 
+    position: relative; 
+    z-index: 1; 
+}
+
+/* === CẤU TRÚC ĐƠN GIẢN HÓA: KHU VỰC GIỮA (ĐÃ SỬA) === */
+.main-content-area {
+    display: flex;
+    flex-direction: column; /* Xếp chồng 2 hộp (trên và dưới) */
+    justify-content: flex-start; /* Canh lên trên cùng */
+    align-items: center;
+    height: 100vh;
+    flex-shrink: 0;
+    position: relative; 
+    z-index: 2;
+    width: 600px; /* Chiều rộng cố định */
+    box-sizing: border-box;
+    
+    /* === PHỤC HỒI: Xóa padding-top để hình đụng nóc === */
+    padding: 0 0 20px 0; 
+}
+
+/* === PHỤC HỒI: HỘP NỘI DUNG TRÊN (KHUNG ĐỎ NHỎ) === */
+.top-content-box {
+    width: 100%;
+    
+    height: 350px; /* Chiều cao để chứa toàn bộ hình */
+    
+    flex-shrink: 0; /* Không co lại */
+    margin-bottom: 5px; /* Giảm khoảng cách để chữ 'VÒNG QUAY MAY MẮN' sát hơn */
+    
+    background-image: url('background_mp.jpg'); 
+    background-size: contain; /* 'contain' sẽ hiển thị trọn vẹn ảnh, không cắt xén */
+    background-position: center center; /* Canh giữa ảnh */
+    background-repeat: no-repeat; /* Không lặp lại ảnh */
+    
+    border-radius: 8px; /* Bo góc nhẹ cho đẹp */
+    overflow: hidden; /* Đảm bảo ảnh nền không tràn */
+}
+
+/* === PHỤC HỒI: HỘP NỘI DUNG DƯỚI (KHUNG ĐỎ LỚN) === */
+.bottom-content-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Canh vòng quay lên trên */
+    flex-grow: 1; /* Cho phép nó giãn nở nếu cần */
+    padding-top: 10px; /* Thêm padding nhẹ phía trên vòng quay */
+}
+
+
+/* Chữ "VÒNG QUAY MAY MẮN" (Sửa lại) */
+#mainTitle {
+    /* === SỬA LỖI NGAY ĐÂY: Xóa !important === */
+    color: #333; /* Xóa !important. JS sẽ đổi màu này */
+    
+    font-size: 2em; 
+    text-shadow: none; 
+    width: 100%; 
+    margin: 0; /* Xóa margin mặc định */
+    padding: 0; /* Xóa padding-bottom cũ */
+    margin-bottom: 15px; /* Dùng margin để đẩy vòng quay xuống */
+    z-index: 3; 
+    position: relative; 
+}
+
+/* Thằng cha chứa vòng quay (Giữ nguyên) */
+.container { 
+    position: relative; 
+    width: 500px; 
+    height: 500px; 
+    flex-shrink: 0; 
+    margin-top: 0; /* Đảm bảo không có margin thừa */
+    z-index: 2; 
+}
+
+/* === KIM QUAY CHÍNH (SỬA LẠI KÍCH THƯỚC) === */
+.pointer { 
+    position: absolute; 
+    width: 0; 
+    height: 0; 
+    border-left: 15px solid transparent; /* Giảm độ rộng */
+    border-right: 15px solid transparent; /* Giảm độ rộng */
+    
+    border-top: 45px solid #e74c3c; /* Giảm chiều cao */
+    top: -15px; /* Điều chỉnh vị trí để nó vẫn "đâm" vào vòng quay */
+    
+    left: 50%; 
+    transform: translateX(-50%); 
+    z-index: 10; 
+    filter: drop-shadow(0 4px 2px rgba(0,0,0,0.3));
+    display: block; 
+}
+
+#wheelCanvas { 
+    width: 100%; 
+    height: 100%; 
+}
+
+#spinButton { 
+    position: absolute; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 100px; 
+    height: 100px; 
+    border-radius: 50%; 
+    background-color: #ffffff; 
+    border: 8px solid #ecf0f1; 
+    font-size: 1.2em; 
+    font-weight: bold; 
+    color: #c0392b; 
+    cursor: pointer; 
+    z-index: 5; 
+    transition: transform 0.1s; 
+}
+#spinButton:hover { background-color: #f9f9f9; }
+#spinButton:active { transform: translate(-50%, -50%) scale(0.95); }
+
+
+/* === BỔ SUNG: CÁC KIỂU VÒNG QUAY KHÁC NHAU === */
+
+/* Kiểu 1 (Trong suốt) */
+body.wheel-style1 .pointer {
+    border-top: 45px solid #3498db; 
+}
+body.wheel-style1 #spinButton {
+    background-color: #3498db;
+    color: white;
+    border: 8px solid #2980b9;
+}
+
+/* Kiểu 2 (Viền đèn) */
+body.wheel-style2 .wheel-page { background-color: #5d3f6a; }
+body.wheel-style2 #mainTitle {
+    color: #f1c40f; /* Xóa !important ở đây luôn */
+}
+body.wheel-style2 .container {
+    background: #2c3e50; 
+    border-radius: 50%;
+    box-shadow: 0 0 0 10px #f1c40f, 0 0 0 20px #2c3e50; 
+    border: none;
+}
+body.wheel-style2 .pointer {
+    border-top: 45px solid #f1c40f; 
+}
+body.wheel-style2 #spinButton {
+    background-color: #e67e22;
+    color: white;
+    border: 8px solid #d35400;
+}
+
+/* Kiểu 3 (Viền dày) */
+body.wheel-style3 .container {
+    background: #ecf0f1;
+    border: 15px solid #95a5a6; 
+    border-radius: 50%;
+}
+body.wheel-style3 .pointer {
+    border-top: 45px solid #e74c3c; 
+}
+body.wheel-style3 #spinButton {
+    background-color: #e74c3c;
+    color: white;
+    border: 8px solid #c0392b;
+}
+
+/* Kiểu 4 (Đế đen) */
+body.wheel-style4 #mainTitle { margin-top: 20px; }
+body.wheel-style4 .container {
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    position: relative;
+    padding-bottom: 50px; 
+}
+body.wheel-style4 .container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 50px;
+    background: #2c3e50; 
+    border-radius: 10px 10px 0 0;
+    z-index: 1; 
+}
+body.wheel-style4 #wheelCanvas { position: relative; z-index: 2; }
+body.wheel-style4 .pointer {
+    border-top: 45px solid #2c3e50; 
+    height: 30px; 
+    top: -15px; 
+}
+body.wheel-style4 #spinButton {
+    background-color: #2ecc71;
+    color: white;
+    border: 8px solid #27ae60;
+}
+
+/* Kiểu 5 (Đế cam) */
+body.wheel-style5 .wheel-page { background-color: #fad393; }
+body.wheel-style5 #mainTitle {
+    color: #c0392b; /* Xóa !important ở đây luôn */
+    text-shadow: none;
+}
+body.wheel-style5 .container {
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    position: relative;
+    padding-bottom: 80px; 
+}
+body.wheel-style5 .container::before { 
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: 70px;
+    border: 10px solid #e67e22; 
+    border-radius: 50%;
+    z-index: 0;
+}
+body.wheel-style5 .container::after { 
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 80px;
+    background: #e67e22; 
+    border-radius: 15px 15px 0 0;
+    z-index: 1; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+body.wheel-style5 #wheelCanvas { position: relative; z-index: 2; }
+body.wheel-style5 .pointer {
+    border-top: 45px solid #c0392b; 
+    height: 30px; 
+    top: -15px; 
+}
+body.wheel-style5 #spinButton {
+    background-color: #c0392b;
+    color: white;
+    border: 8px solid #e74c3c;
+    font-size: 1.5em; 
+}
+
+/* === HẾT STYLE VÒNG QUAY === */
+
+
+/* --- STYLE CHO TRANG ADMIN (admin.html) --- */
+.admin-page {
+    background-color: #ecf0f1;
+}
+.admin-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #bdc3c7;
+    background-color: #ffffff;
+    border-radius: 10px;
+    text-align: left;
+}
+.admin-section {
+    margin-top: 25px;
+    border-top: 1px dashed #bdc3c7;
+    padding-top: 15px;
+}
+.admin-row {
+    display: grid;
+    /* === SỬA LẠI CSS TẠI ĐÂY: THÊM CỘT DRAG-HANDLE === */
+    /* Drag | STT | Tên Giải | Màu Nền | Màu Chữ | Trọng Số | Âm thanh | Popup | Xóa */
+    grid-template-columns: 20px 35px 2fr 80px 80px 80px 1.5fr 3fr 70px; 
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-row.header {
+    font-weight: bold;
+    color: #2c3e50;
+    background-color: #f7f9fa; /* Thêm màu nền cho header */
+    border-radius: 4px;
+    padding: 10px;
+}
+
+/* Row đơn giản (cho tiêu đề, font, style) */
+.admin-row.simple {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 0;
+    padding: 5px 0;
+}
+.admin-row.simple label {
+    font-weight: bold;
+    flex-basis: 150px; 
+    flex-shrink: 0;
+}
+.admin-row.simple input, .admin-row.simple select { 
+    flex-grow: 1; 
+    padding: 8px; 
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+/* Hết row đơn giản */
+
+
+/* Thẻ input trong row giải thưởng */
+.admin-row input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box; 
+}
+.admin-row input[type="number"] {
+    max-width: 80px;
+}
+.admin-row select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+}
+.admin-row textarea {
+    width: 100%;
+    min-height: 40px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 0.9em;
+}
+
+/* Nút Xóa (trong giải thưởng) */
+.remove-segment-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 0.9em;
+    width: 100%;
+    max-width: 70px; /* Giới hạn để nó không tràn */
+}
+
+/* Số thứ tự (STT) */
+.segment-number {
+    font-weight: bold;
+    text-align: center;
+}
+
+/* === BỔ SUNG: DRAG HANDLE (DẤU 3 GẠCH) === */
+.drag-handle {
+    cursor: grab; /* Thay đổi con trỏ chuột */
+    text-align: center;
+    font-size: 1.2em;
+    color: #7f8c8d;
+    line-height: 35px;
+}
+.drag-handle:active {
+    cursor: grabbing;
+}
+/* === KẾT THÚC BỔ SUNG DRAG HANDLE === */
+
+
+/* Các Controls Chung */
+.admin-controls {
+    margin-top: 20px;
+    text-align: left;
+}
+.main-controls {
+    text-align: center;
+    padding-top: 20px;
+}
+.admin-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    background-color: #3498db;
+    color: white;
+}
+.admin-btn.save {
+    background-color: #2ecc71; 
+    padding: 15px 30px;
+    font-size: 1.2em;
+}
+.admin-btn.reset {
+    background-color: #f39c12; 
+    margin-left: 15px;
+}
+
+/* Màu Box (ĐÃ SỬA) */
+.color-box {
+    width: 100%;
+    height: 35px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    box-sizing: border-box;
+    background-color: #eee;
+}
+/* === BỔ SUNG: Ô CHỌN MÀU CHỮ === */
+.text-color-box {
+    width: 100%;
+    height: 35px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    box-sizing: border-box;
+    background-color: #000; /* Mặc định màu chữ là đen */
+    color: #fff; /* Chữ hiển thị trên hộp màu là trắng */
+    text-align: center;
+    line-height: 35px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+/* === BẢNG MÀU NHƯ GOOGLE DOCS (ĐÃ SỬA) === */
+#colorSwatchPicker {
+    display: none; 
+    position: absolute;
+    width: 275px; /* Chiều rộng đủ cho 10 cột */
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 1000; /* Đảm bảo nó luôn nằm trên cùng */
+    
+    /* Dùng flex để dễ dàng quản lý 10 cột, 4 hàng. */
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 3px; 
+    border-radius: 4px;
+}
+
+.swatch {
+    width: 20px; /* Kích thước ô màu */
+    height: 20px;
+    border-radius: 4px; 
+    cursor: pointer;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+.swatch:hover {
+    transform: scale(1.1);
+    border: 1px solid #000;
+}
+
+/* --- CSS CHO POPUP --- */
+#alertOverlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); 
+    z-index: 999;
+}
+#customAlert {
+    display: none; 
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px 30px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: center;
+    border-top: 5px solid #2ecc71; 
+}
+/* (Các CSS khác cho Pop-up và Music Control giữ nguyên) */
+/* ... */
+
+
+/* Ẩn banner nếu màn hình quá hẹp (điện thoại) */
+@media (max-width: 900px) {
+    /* (Các CSS khác giữ nguyên) */
+    
+    /* === MỚI: Chỉnh Admin trên điện thoại === */
+    .admin-container {
+        padding: 10px;
+    }
+    .admin-row.header, .segment-item {
+        /* Bỏ Grid trên mobile để stack lại */
+        display: flex; 
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+    }
+    /* Ẩn cột STT và Drag Handle trên mobile */
+    .segment-number, .drag-handle {
+        display: none !important;
+    }
+    .admin-row.header span {
+        margin-top: 5px;
+    }
+    .segment-item .admin-row {
+        display: flex;
+        width: 100%;
+        padding: 5px 0;
+        border-bottom: none;
+    }
+    .segment-item .admin-row label {
+        flex-basis: 100px;
+    }
+    .remove-segment-btn {
+        width: 100%;
+        max-width: none;
+        margin-top: 10px;
+    }
+}

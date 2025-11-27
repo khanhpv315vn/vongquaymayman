@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vòng Quay May Mắn</title>
+    <link rel="stylesheet" href="style.css">
+    
+    
+    <style>
+        /* (Phần @font-face nhúng font UTM của anh/chị ở đây - giữ y cũ) */
+        @font-face {
+            font-family: 'UTM_Custom';
+            src: url('UTM Avo.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'UTM_Custom';
+            src: url('UTM AvoBold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+         @font-face {
+            font-family: 'UTM_Custom';
+            src: url('UTM AvoItalic.ttf') format('truetype'); /* Tên file Italic */
+            font-weight: normal;
+            font-style: italic;
+        }
+        @font-face {
+            font-family: 'UTM_Custom';
+            src: url('UTM AvoBold_Italic.ttf') format('truetype'); /* Tên file Bold Italic */
+            font-weight: bold;
+            font-style: italic;
+        }
+    </style>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+</head>
+<body class="wheel-page" id="mainBody">
+
+    <img class="side-banner" src="trai.jpg" alt="Banner bên trái">
+
+
+    <div class="main-content-area">
+        
+        <div class="top-content-box">
+            </div>
+
+        <div class="bottom-content-box">
+            <h1 id="mainTitle">VÒNG QUAY MAY MẮN</h1>
+            
+            <div class="container">
+                <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                <div class="pointer"></div> 
+                <button id="spinButton">QUAY NGAY!</button>
+            </div>
+        </div>
+
+    </div>
+    <img class="side-banner" src="phai.jpg" alt="Banner bên phải">
+
+
+    <div id="alertOverlay"></div>
+    <div id="customAlert">
+        <h2 id="alertTitle">CHÚC MỪNG!</h2>
+        <p id="alertMessage">Bạn đã trúng: 1 tràng vỗ tay</p>
+        <button id="alertCloseBtn">OK</button>
+    </div>
+
+    <audio id="applauseSound" src="applause.mp3" preload="auto"></audio>
+    <audio id="them1luotSound" src="them1luot.mp3" preload="auto"></audio>
+    <audio id="matluotSound" src="matluotmeo2.mp3" preload="auto"></audio>
+    <audio id="votaySound" src="1trangvotay.mp3" preload="auto"></audio>
+    <audio id="voucherSound" src="voucher200.mp3" preload="auto"></audio>
+    
+    <audio id="nhacnenSound" src="nhacnen.mp3" loop preload="auto" autoplay></audio>
+    
+    <audio id="spinningSound" src="spinning.mp3" loop preload="auto"></audio>
+
+    <div class="music-controls">
+        <button id="playPauseBtn">▶</button>
+        <button id="muteBtn">🔈</button>
+    </div>
+
+
+    <script src="script_wheel.js"></script>
+</body>
+</html>
